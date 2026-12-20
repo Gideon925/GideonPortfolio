@@ -2293,3 +2293,171 @@ footer {
         animation-duration: .01ms !important;
     }
 }
+
+/* ===== GIDEON MONKOM BISSONG — FLOATING PORTFOLIO DESIGN ===== */
+
+.hero h1 {
+    font-size: clamp(48px, 6.3vw, 82px);
+    letter-spacing: -3px;
+    line-height: 1.08;
+    overflow-wrap: anywhere;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+    align-items: stretch;
+}
+
+.project-card,
+.project-card.featured-project {
+    display: flex;
+    flex-direction: column;
+    grid-column: auto;
+    grid-template-columns: 1fr;
+    min-width: 0;
+    min-height: 100%;
+    border: 1px solid rgba(165, 180, 252, .16);
+    border-radius: 20px;
+    overflow: hidden;
+    background: linear-gradient(150deg, #182238, #0c1220 80%);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .25);
+    animation: projectFloat 5s ease-in-out infinite;
+    transition: border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+
+.project-card:nth-child(2),
+.project-card:nth-child(5) {
+    animation-delay: .7s;
+}
+
+.project-card:nth-child(3),
+.project-card:nth-child(6) {
+    animation-delay: 1.4s;
+}
+
+.project-card:hover {
+    animation-play-state: paused;
+    transform: translateY(-10px);
+    border-color: rgba(139, 156, 255, .65);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, .4), 0 0 28px rgba(99, 102, 241, .12);
+}
+
+@keyframes projectFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+.project-visual {
+    min-height: 185px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+    background-image: radial-gradient(circle at 85% 15%, rgba(255,255,255,.15), transparent 35%);
+}
+
+.project-clean {
+    background-color: #123d35;
+    background-image: linear-gradient(135deg, #155e4b, #102a36);
+}
+
+.project-nexa {
+    background-color: #28245c;
+    background-image: linear-gradient(135deg, #4338a5, #171b3b);
+}
+
+.project-meetbook {
+    background-color: #16466b;
+    background-image: linear-gradient(135deg, #17658a, #142b4e);
+}
+
+.project-campus {
+    background-color: #60401e;
+    background-image: linear-gradient(135deg, #95602c, #39233e);
+}
+
+.project-phina {
+    background-color: #71354d;
+    background-image: linear-gradient(135deg, #a63f70, #432447);
+}
+
+.project-emmymax {
+    background-color: #28523c;
+    background-image: linear-gradient(135deg, #28734c, #1d3040);
+}
+
+.project-visual-icon {
+    font-size: 38px;
+}
+
+.project-visual-name {
+    font-size: 22px;
+}
+
+.project-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 23px;
+}
+
+.project-content h3 {
+    margin-top: 18px;
+}
+
+.project-content p {
+    flex: 1;
+}
+
+.project-actions {
+    margin-top: auto;
+    padding-top: 22px;
+}
+
+.project-tags {
+    margin-bottom: 5px;
+}
+
+.project-status {
+    white-space: nowrap;
+}
+
+@media (max-width: 1000px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .project-card,
+    .project-card.featured-project {
+        animation: none;
+    }
+
+    .project-card:hover {
+        transform: translateY(-4px);
+    }
+
+    .project-visual {
+        min-height: 165px;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 11vw, 64px);
+        letter-spacing: -2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-card {
+        animation: none !important;
+    }
+}
