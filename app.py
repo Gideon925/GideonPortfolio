@@ -95,15 +95,38 @@ Message:
 
 @app.route("/")
 def home():
-    return render_template("index.html")
+    return render_template("home.html", active_page="home")
 
 
-@app.route("/contact", methods=["POST"])
+@app.route("/about")
+def about():
+    return render_template("about.html", active_page="about")
+
+
+@app.route("/skills")
+def skills():
+    return render_template("skills.html", active_page="skills")
+
+
+@app.route("/projects")
+def projects():
+    return render_template("projects.html", active_page="projects")
+
+
+@app.route("/journey")
+def journey():
+    return render_template("journey.html", active_page="journey")
+
+
+@app.route("/contact", methods=["GET", "POST"])
 def contact():
+    if request.method == "GET":
+        return render_template("contact.html", active_page="contact")
+
     # Simple spam protection
     if request.form.get("website"):
         flash("Your message could not be submitted.", "error")
-        return redirect(url_for("home") + "#contact")
+        return redirect(url_for("contact"))
 
     name = request.form.get("name", "").strip()
     email = request.form.get("email", "").strip()
@@ -112,7 +135,7 @@ def contact():
 
     if not all([name, email, subject, message]):
         flash("Please complete all the contact form fields.", "error")
-        return redirect(url_for("home") + "#contact")
+        return redirect(url_for("contact"))
 
     if (
         len(name) > 100
@@ -121,7 +144,7 @@ def contact():
         or len(message) > 5000
     ):
         flash("One or more fields are too long.", "error")
-        return redirect(url_for("home") + "#contact")
+        return redirect(url_for("contact"))
 
     try:
         email = validate_email(
@@ -129,7 +152,7 @@ def contact():
         ).normalized
     except EmailNotValidError:
         flash("Please enter a valid email address.", "error")
-        return redirect(url_for("home") + "#contact")
+        return redirect(url_for("contact"))
 
     new_message = ContactMessage(
         name=name,
@@ -145,7 +168,7 @@ def contact():
         db.session.rollback()
         logger.exception("Could not save contact message.")
         flash("Your message could not be saved. Please try again.", "error")
-        return redirect(url_for("home") + "#contact")
+        return redirect(url_for("contact"))
 
     email_sent = send_contact_email(name, email, subject, message)
 
@@ -158,7 +181,7 @@ def contact():
             "error"
         )
 
-    return redirect(url_for("home") + "#contact")
+    return redirect(url_for("contact"))
 
 
 with app.app_context():

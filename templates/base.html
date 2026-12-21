@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gideon Monkom Bissong is a software developer building modern web applications, backend systems and AI-powered solutions.">
+    <meta name="author" content="Gideon Monkom Bissong">
+    <meta name="theme-color" content="#080b14">
+
+    <title>Gideon Monkom Bissong | Software Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+<div class="page-glow"></div>
+
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-bracket">&lt;</span>GMB<span class="logo-bracket">/&gt;</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="{{ url_for('home') }}" class="nav-link {{ 'active' if active_page == 'home' else '' }}">Home</a>
+            <a href="{{ url_for('about') }}" class="nav-link {{ 'active' if active_page == 'about' else '' }}">About</a>
+            <a href="{{ url_for('skills') }}" class="nav-link {{ 'active' if active_page == 'skills' else '' }}">Skills</a>
+            <a href="{{ url_for('projects') }}" class="nav-link {{ 'active' if active_page == 'projects' else '' }}">Projects</a>
+            <a href="{{ url_for('journey') }}" class="nav-link {{ 'active' if active_page == 'journey' else '' }}">Journey</a>
+            <a href="{{ url_for('contact') }}" class="nav-link {{ 'active' if active_page == 'contact' else '' }}">Contact</a>
+        </nav>
+
+        <a href="{{ url_for('contact') }}" class="nav-cta">
+            Let's Talk <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+    </div>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container footer-container">
+        <a href="{{ url_for("home") }}" class="logo">
+            <span class="logo-bracket">&lt;</span>GMB<span class="logo-bracket">/&gt;</span>
+        </a>
+
+        <p>Designed & built by <strong>Gideon Monkom Bissong</strong>.</p>
+
+        <div class="footer-socials">
+            <a href="https://github.com/Gideon925" target="_blank"
+               rel="noopener noreferrer" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+            </a>
+            <a href="mailto:bissongthankgod@gmail.com" aria-label="Email">
+                <i class="fa-solid fa-envelope"></i>
+            </a>
+            <a href="https://wa.me/2349012984562"
+               target="_blank" rel="noopener noreferrer"
+               aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+        </div>
+
+        <span class="copyright">
+            &copy; <span id="currentYear"></span> Gideon Monkom Bissong. All rights reserved.
+        </span>
+    </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

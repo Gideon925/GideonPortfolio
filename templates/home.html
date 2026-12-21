@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero section" id="home">
+        <div class="container hero-grid">
+
+            <div class="hero-content reveal">
+                <div class="availability">
+                    <span class="availability-dot"></span>
+                    OPEN TO OPPORTUNITIES
+                </div>
+
+                <p class="hero-greeting">Hello, I'm</p>
+
+                <h1>
+                    Gideon<br>
+                    <span class="gradient-text">Monkom Bissong.</span>
+                </h1>
+
+                <h2 class="hero-role">
+                    I'm a <span id="typingText">Software Developer</span><span class="typing-cursor">|</span>
+                </h2>
+
+                <p class="hero-description">
+                    I build digital experiences, intelligent applications and
+                    practical software solutions that solve real-world problems.
+                    Turning ideas into technology that makes a difference.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        Explore My Work <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#contact" class="btn btn-outline">
+                        Contact Me <i class="fa-regular fa-envelope"></i>
+                    </a>
+                </div>
+
+                <div class="hero-socials">
+                    <span>FIND ME ON</span>
+                    <a href="https://github.com/Gideon925" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="mailto:bissongthankgod@gmail.com" aria-label="Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                    <a href="https://wa.me/2349012984562"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="WhatsApp">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal">
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+
+                <div class="code-card">
+                    <div class="code-header">
+                        <div class="window-dots">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <span>gideon.py</span>
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+
+                    <div class="code-content">
+                        <p><span class="code-purple">class</span> <span class="code-yellow">Developer</span>:</p>
+                        <p class="indent"><span class="code-purple">def</span> <span class="code-blue">__init__</span>(self):</p>
+                        <p class="indent-2">self.name = <span class="code-green">"Gideon Monkom Bissong"</span></p>
+                        <p class="indent-2">self.role = <span class="code-green">"Software Developer"</span></p>
+                        <p class="indent-2">self.language = [</p>
+                        <p class="indent-3"><span class="code-green">"Python"</span>,</p>
+                        <p class="indent-3"><span class="code-green">"JavaScript"</span>,</p>
+                        <p class="indent-3"><span class="code-green">"HTML/CSS"</span></p>
+                        <p class="indent-2">]</p>
+                        <p class="indent"><span class="code-purple">def</span> <span class="code-blue">build</span>(self):</p>
+                        <p class="indent-2"><span class="code-purple">return</span> <span class="code-green">"Ideas into reality"</span></p>
+                    </div>
+
+                    <div class="code-footer">
+                        <span><i class="fa-solid fa-circle-check"></i> Always learning</span>
+                        <span>100% curiosity</span>
+                    </div>
+                </div>
+
+                <div class="floating-tag tag-python">
+                    <i class="fa-brands fa-python"></i> Python
+                </div>
+                <div class="floating-tag tag-code">
+                    <i class="fa-solid fa-code"></i> Problem Solver
+                </div>
+                <div class="floating-tag tag-ai">
+                    <i class="fa-solid fa-brain"></i> AI Explorer
+                </div>
+            </div>
+
+        </div>
+
+        <a href="#about" class="scroll-indicator">
+            <span>SCROLL TO EXPLORE</span>
+            <i class="fa-solid fa-arrow-down"></i>
+        </a>
+    </section>
+{% endblock %}
